@@ -26,7 +26,8 @@ using MIRTjim: jim, prompt
 using Optim: optimize, BFGS, Fminbox
 import Optim: minimizer
 import Plots
-using Plots: Plot, plot, plot!, scatter, histogram, quiver!, default, gui
+using Plots: Plot, plot, plot!, scatter, histogram, quiver!
+using Plots: default, gui, savefig
 using Plots.PlotMeasures: px
 using Random: shuffle, seed!; seed!(0)
 #src import ReverseDiff
@@ -155,7 +156,7 @@ if !@isdefined(ptv)
     )
     ptvq = do_quiver!(deepcopy(ptv0), x1, x2, tv_score1, tv_score2)
     ptv = plot(ptv0, ptv1, ptvq, ptv2)
-    ## Plots.savefig("score-tv.pdf")
+    ## savefig("score-tv.pdf")
 end
 
 
@@ -224,7 +225,7 @@ pgp = plot(pdf(gauss_dist); label="$gauss_disn pdf", color = :blue,
     xaxis, yaxis = (L"p(x)", (0, 0.15), (0:3)*0.05), size=(600,200),
 )
 
-## Plots.savefig(pgp, "gauss-pdf.pdf")
+## savefig(pgp, "gauss-pdf.pdf")
 prompt()
 
 ylabel_score1 = L"s(x) = \frac{\mathrm{d}}{\mathrm{d}x} \, \log \ p(x)"
@@ -233,7 +234,7 @@ pgs = plot(derivative(logpdf(gauss_dist)); color=:red, xaxis, size=(600,200),
     yaxis = (ylabel_score1, (-2,2), -3:3), left_margin, bottom_margin,
 )
 
-## Plots.savefig(pgs, "gauss-score.pdf")
+## savefig(pgs, "gauss-score.pdf")
 prompt()
 
 #src plot(pgp, pgs, layout=(2,1))
@@ -248,7 +249,7 @@ pmp = plot(pdf(mix); label="Gaussian mixture pdf", color = :blue,
     yaxis = (L"p(x)", (0, 0.17), (0:3)*0.05),
 )
 
-## Plots.savefig(pmp, "mix-pdf.pdf")
+## savefig(pmp, "mix-pdf.pdf")
 prompt()
 
 pms = plot(derivative(logpdf(mix)); color=:red, xaxis, size=(600,200),
@@ -256,7 +257,7 @@ pms = plot(derivative(logpdf(mix)); color=:red, xaxis, size=(600,200),
     yaxis = (ylabel_score1, (-5,5), -4:2:4), left_margin, bottom_margin,
 )
 
-## Plots.savefig(pms, "mix-score.pdf")
+## savefig(pms, "mix-score.pdf")
 prompt()
 
 #src plot(pmp, pms)
@@ -305,10 +306,10 @@ if !@isdefined(data)
     ph = histogram(data; linecolor=:blue,
         xlabel=L"x", size=(600,300), yaxis=("count", (0,15), 0:5:15),
         bins=-1:0.5:25, xlims, xticks, label="data histogram")
-    ## Plots.savefig(ph, "gamma-data.pdf")
+    ## savefig(ph, "gamma-data.pdf")
     plot!(ph, x -> T*0.5 * pdf(data_dis)(x);
         color=:black, label="$data_disn Distribution")
-    ## Plots.savefig(ph, "gamma-fit.pdf")
+    ## savefig(ph, "gamma-fit.pdf")
 end
 
 
@@ -322,8 +323,8 @@ if false # plots for a talk
         line=:dash, color=:magenta, left_margin, bottom_margin,
         ylabel=ylabel_score1)
 
-    ## Plots.savefig(pdt, "gamma-pdf.pdf")
-    ## Plots.savefig(pst, "gamma-score.pdf")
+    ## savefig(pdt, "gamma-pdf.pdf")
+    ## savefig(pst, "gamma-score.pdf")
 end
 
 
@@ -796,6 +797,8 @@ plot!(tmp, nnscore; label = "NN score function", color=:blue)
 # Training "coarse to fine" might work better than the `Uniform` approach above.
 prompt()
 
+## savefig(tmp, "scores-all.pdf")
+
 if false # look at the set of NN score functions
     tmp = deepcopy(psd)
     for s in 0.1:0.2:1.6
@@ -822,7 +825,7 @@ for (i, σ) in enumerate(σlist)
 end
 plot(pl...)
 
-## Plots.savefig("data-qsig.pdf")
+## savefig("data-qsig.pdf")
 prompt()
 
 
